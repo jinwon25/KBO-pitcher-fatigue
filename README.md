@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) [![코드 라이선스: MIT](https://img.shields.io/badge/License-MIT-3DA639)](LICENSE) [![검증](https://github.com/jinwon25/KBO-pitcher-fatigue/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jinwon25/KBO-pitcher-fatigue/actions/workflows/ci.yml)
 
-KBO 투수의 투구 부담(workload)·회복 여건·경기 내 투구 변화를 하나의 점수와 보조 지표로 연결해, **언제 교체·휴식을 검토할지**를 설명한 야구 데이터 분석 프로젝트입니다.
+KBO 투수의 투구 부담(workload), 회복 여건, 경기 중 투구 변화를 분석했습니다. 피로도 점수와 보조 지표로 **언제 교체나 휴식을 검토할지** 살펴봤습니다.
 
 제4회 중앙대학교 데이터 분석 학회 DArt-B 학술제에서 **대상**을 수상했으며, 발표에서 제시한 피로도 지수와 “역전점” 아이디어를 선발·불펜, 같은 경기·다음 등판, 구속·제구·릴리스 포인트까지 확장했습니다.
 
@@ -91,7 +91,7 @@ CC BY 4.0 공개 PBP에서 강한 공 구속, 후반 구속 변화, CSW%, 존 �
 
 ## 의사결정 화면
 
-Streamlit 앱은 두 투수의 점수 추이를 비교하고, 특정 등판의 workload·성과·구속·CSW·존·RE24·릴리스 일관성을 함께 보여 줍니다. 또한 같은 경기와 다음 등판을 구분해 당일 상태 설명과 미래 예측을 혼동하지 않도록 설계했습니다.
+Streamlit 앱은 두 투수의 점수 추이를 비교하고, 특정 등판의 workload·성과·구속·CSW·존·RE24·릴리스 일관성을 함께 보여 줍니다. 점수가 당일 투구 상태를 얼마나 잘 설명하는지와 다음 등판까지 예측하는지는 따로 확인합니다.
 
 ```bash
 python -m streamlit run app/역전점_앱.py
