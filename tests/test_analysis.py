@@ -61,6 +61,7 @@ def test_role_specific_forward_validation(frame):
     assert summary.loc["SP", "n"] == 3_406
     assert summary.loc["RP", "n"] == 13_870
     assert summary.loc["SP", "next_appearance_gs_r"] == pytest.approx(-0.1243, abs=1e-4)
+    assert summary.loc["SP", "within_player_season_next_gs_r"] == pytest.approx(0.0152, abs=1e-4)
     assert summary.loc["SP", "below_72_6_next_gs_median"] == 64.0
     assert summary.loc["SP", "above_72_6_next_gs_median"] == 60.0
 
