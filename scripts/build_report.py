@@ -167,19 +167,24 @@ def save_role_temporal_validation(summary) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
     positions = range(len(role_data))
     width = 0.34
-    axes[0].bar(
-        [value - width / 2 for value in positions], role_data["same_game_gs_r"],
-        width=width, label="Same game", color=NAVY,
-    )
-    axes[0].bar(
-        [value + width / 2 for value in positions], role_data["next_appearance_gs_r"],
-        width=width, label="Next same-role appearance", color=ORANGE,
-    )
+    corr_width = 0.26
+    correlations = [
+        ("same_game_gs_r", "Same game", NAVY),
+        ("next_appearance_gs_r", "Next same-role appearance", ORANGE),
+        ("within_player_season_next_gs_r", "Next, within pitcher-season", BLUE),
+    ]
+    for offset, (column, label, color) in zip((-1, 0, 1), correlations):
+        bars = axes[0].bar(
+            [value + offset * corr_width for value in positions], role_data[column],
+            width=corr_width, label=label, color=color,
+        )
+        axes[0].bar_label(bars, fmt="%+.3f", padding=2, fontsize=8)
+    axes[0].set_ylim(-0.9, 0.1)
     axes[0].set_xticks(list(positions), ["Starter", "Reliever"])
     axes[0].axhline(0, color=GRAY, linewidth=1)
     axes[0].set_ylabel("Correlation with GS")
     axes[0].set_title("Time horizon changes the signal", loc="left", fontweight="bold")
-    axes[0].legend(frameon=False)
+    axes[0].legend(frameon=False, loc="lower right")
     style_axis(axes[0])
 
     axes[1].bar(
@@ -197,7 +202,7 @@ def save_role_temporal_validation(summary) -> None:
     style_axis(axes[1])
 
     fig.suptitle(
-        "The original score becomes more actionable when role and horizon are explicit",
+        "The starter carry-over signal disappears within pitcher-seasons",
         x=0.06, ha="left", fontsize=15, fontweight="bold", color=NAVY,
     )
     fig.text(
